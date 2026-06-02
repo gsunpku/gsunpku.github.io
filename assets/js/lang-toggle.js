@@ -1,7 +1,7 @@
 // Language Toggle for bilingual support
 (function () {
-  const STORAGE_KEY = "preferred-lang";
-  const DEFAULT_LANG = "en";
+  var STORAGE_KEY = "preferred-lang";
+  var DEFAULT_LANG = "en";
 
   function getLang() {
     return localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
@@ -49,12 +49,10 @@
   }
 
   function createToggleButton() {
-    // Find the navbar
     var nav =
       document.querySelector("nav") || document.querySelector(".navbar");
     if (!nav) return;
 
-    // Avoid duplicate
     if (document.getElementById("lang-toggle-btn")) return;
 
     var btn = document.createElement("button");
@@ -73,7 +71,6 @@
       setLang(current === "en" ? "zh" : "en");
     });
 
-    // Insert into nav
     var navContainer = nav.querySelector(".nav-right, .navbar-nav, ul, .flex");
     if (navContainer) {
       navContainer.appendChild(btn);
@@ -82,9 +79,14 @@
     }
   }
 
-  // Initialize on DOM ready
-  document.addEventListener("DOMContentLoaded", function () {
+  function init() {
     createToggleButton();
     applyLang(getLang());
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

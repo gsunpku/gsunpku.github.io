@@ -336,7 +336,7 @@ display_categories: ["external-services"] # these categories will be displayed o
 
 scholar:
   last_name: [Sun]
-  first_name: [Guangyu, G., Guang{-}Yu]
+  first_name: ["Guangyu", "G.", "Guang{-}Yu"]
 
   style: apa
   locale: en
@@ -355,7 +355,7 @@ scholar:
   details_dir: bibliography
   details_link: Details
 
-  query: "@* AND NOT [journal=CoRR]"
+  query: "@*"
   group_by: year
   group_order: descending
 
@@ -525,7 +525,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@100;300;400;500;700&family=Material+Icons&display=swap"
   highlightjs:
     integrity:
       css:
