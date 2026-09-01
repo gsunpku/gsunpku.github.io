@@ -1,11 +1,10 @@
 cv:
   name: Guangyu Sun (孙广宇)
-  label: Full Professor
+  label: <span class="lang-en">Full Professor</span><span class="lang-zh">长聘教授</span>
   email: gsun@pku.edu.cn
-  location: Beijing, China
+  location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
   image: ""
-  summary: Full Professor in the School of Integrated Circuits at Peking University. Research focuses on computer architecture design and automation technologies, including domain-specific computing architectures, computing-in-memory architectures, scale-up interconnection architectures, and system-process co-design.
-
+  
   social_networks:
     - network: GitHub
       username: gsunpku
@@ -13,175 +12,162 @@ cv:
       username: m3f70oYAAAAJ
 
   address:
-    street: Room 345, IME Building
-    city: Beijing
-    region: Haidian District
+    street: <span class="lang-en">Room 345, IME Building</span><span class="lang-zh">微纳电子大厦 345 室</span>
+    city: <span class="lang-en">Beijing</span><span class="lang-zh">北京</span>
+    region: <span class="lang-en">Haidian District</span><span class="lang-zh">海淀区</span>
     postalCode: "100871"
     countryCode: CN
 
   sections:
     Education:
-      - institution: Pennsylvania State University
-        location: University Park, PA, USA
+      - institution: <span class="lang-en">Pennsylvania State University</span><span class="lang-zh">宾州州立大学</span>
+        location: <span class="lang-en">University Park, PA, USA</span><span class="lang-zh">美国宾夕法尼亚</span>
         url: https://www.psu.edu/
-        area: Computer Science and Engineering
-        studyType: Ph.D.
+        area: <span class="lang-en">Computer Science and Engineering</span><span class="lang-zh">计算机科学与工程</span>
+        studyType: <span class="lang-en">Ph.D.</span><span class="lang-zh">博士</span>
         start_date: 2006
         end_date: 2011
         highlights:
           - 'Thesis: "Exploring Memory Hierarchy Design with Emerging Non-volatile Memory Technologies"'
-          - "Advisor: Prof. Yuan Xie (now at HKUST)"
-          - "2012 EDAA Outstanding Doctoral Dissertation Award"
+          - '<span class="lang-en">Advisor: Prof. Yuan Xie (now at HKUST)</span><span class="lang-zh">导师：谢源教授（现就职于香港科技大学）</span>'
+          - '<span class="lang-en">2012 EDAA Outstanding Doctoral Dissertation Award</span><span class="lang-zh">2012 年 EDAA 优秀博士论文奖</span>'
 
-      - institution: Tsinghua University
-        location: Beijing, China
+      - institution: <span class="lang-en">Tsinghua University</span><span class="lang-zh">清华大学</span>
+        location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
         url: https://www.tsinghua.edu.cn/
-        area: Microelectronics
-        studyType: M.S.
+        area: <span class="lang-en">Microelectronics</span><span class="lang-zh">微电子学</span>
+        studyType: <span class="lang-en">M.S.</span><span class="lang-zh">硕士</span>
         start_date: 2003
         end_date: 2006
 
-      - institution: Tsinghua University
-        location: Beijing, China
+      - institution: <span class="lang-en">Tsinghua University</span><span class="lang-zh">清华大学</span>
+        location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
         url: https://www.tsinghua.edu.cn/
-        area: Electronic Engineering
-        studyType: B.S.
+        area: <span class="lang-en">Electronic Engineering</span><span class="lang-zh">电子工程</span>
+        studyType: <span class="lang-en">B.S.</span><span class="lang-zh">学士</span>
         start_date: 1999
         end_date: 2003
 
     Experience:
-      - company: Peking University, School of Integrated Circuits
-        position: Full Professor, Vice Chair of Design Automation and Computing Systems Department
-        location: Beijing, China
-        start_date: 2025-09
+      - company: <span class="lang-en">Peking University, School of Integrated Circuits</span><span class="lang-zh">北京大学集成电路学院</span>
+        position: <span class="lang-en">Full Professor, Chair of Design Automation and Computing Systems Department</span><span class="lang-zh">长聘教授，设计自动化与计算系统系系主任</span>
+        location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
+        start_date: 2026-03
         end_date: present
-        highlights:
-          - Domain-specific computing architectures
-          - Computing-in-memory architectures
 
-      - company: Peking University, School of Integrated Circuits
-        position: Tenured Associate Professor, Vice Chair of Design Automation and Computing Systems Department
-        location: Beijing, China
-        start_date: 2021-08
+
+      - company: <span class="lang-en">Peking University, School of Integrated Circuits</span><span class="lang-zh">北京大学集成电路学院</span>
+        position: <span class="lang-en">Full Professor, Vice Chair of Design Automation and Computing Systems Department</span><span class="lang-zh">长聘教授，设计自动化与计算系统系副主任</span>
+        location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
+        start_date: 2025-09
+        end_date: 2026-02
+    
+
+      - company: <span class="lang-en">Peking University, School of Integrated Circuits</span><span class="lang-zh">北京大学集成电路学院</span>
+        position: <span class="lang-en">Associate Professor, Vice Chair of Design Automation and Computing Systems Department</span><span class="lang-zh">长聘副教授，设计自动化与计算系统系副主任</span>
+        location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
+        start_date: 2022-01
         end_date: 2025-08
 
-      - company: Peking University, School of Electronics Engineering and Computer Science
-        position: Tenured Associate Professor
-        location: Beijing, China
+      - company: <span class="lang-en">Peking University, School of Electronics Engineering and Computer Science</span><span class="lang-zh">北京大学电子学院</span>
+        position: <span class="lang-en">Associate Professor</span><span class="lang-zh">长聘副教授</span>
+        location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
         start_date: 2017-08
-        end_date: 2021-07
+        end_date: 2021-12
 
-      - company: Peking University, School of Electronics Engineering and Computer Science
-        position: Assistant Professor
-        location: Beijing, China
+      - company: <span class="lang-en">Peking University, School of Electronics Engineering and Computer Science</span><span class="lang-zh">北京大学电子学院</span>
+        position: <span class="lang-en">Assistant Professor</span><span class="lang-zh">助理教授</span>
+        location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
         start_date: 2011-08
         end_date: 2017-07
 
-      - company: IMEC
-        position: Visiting Scholar
-        location: Leuven, Belgium
+      - company: <span class="lang-en">IMEC</span><span class="lang-zh">比利时微电子研究中心（IMEC）</span>
+        position: <span class="lang-en">Visiting Scholar</span><span class="lang-zh">访问学者</span>
+        location: <span class="lang-en">Leuven, Belgium</span><span class="lang-zh">比利时鲁汶</span>
         start_date: 2010-03
         end_date: 2010-06
 
     Awards:
-      - title: "CCF Natural Science First Prize (ranked 1st)"
+      - title: '<span class="lang-en">CCF Natural Science First Prize (ranked 1st)</span><span class="lang-zh">CCF 自然科学一等奖（排名第一）</span>'
         date: 2025
-        awarder: China Computer Federation (CCF)
+        awarder: <span class="lang-en">China Computer Federation (CCF)</span><span class="lang-zh">中国计算机学会（CCF）</span>
 
-      - title: "MOE Natural Science Second Prize (ranked 2nd)"
+      - title: '<span class="lang-en">MOE Natural Science Second Prize (ranked 2nd)</span><span class="lang-zh">教育部自然科学二等奖（排名第二）</span>'
         date: 2025
-        awarder: Ministry of Education, China
+        awarder: <span class="lang-en">Ministry of Education, China</span><span class="lang-zh">中华人民共和国教育部</span>
 
-      - title: "ISCA Best Paper Award (first from a Chinese institution)"
+      - title: '<span class="lang-en">ISCA Best Paper Award (first from a Chinese institution)</span><span class="lang-zh">ISCA 最佳论文奖（中国机构首次）</span>'
         date: 2025
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "Inducted into ACM FPGA Hall of Fame (first from Asia-Pacific)"
+      - title: '<span class="lang-en">Inducted into ACM FPGA Hall of Fame (first from Asia-Pacific)</span><span class="lang-zh">入选 ACM FPGA 名人堂（亚太地区首次）</span>'
         date: 2025
-        awarder: ACM
+        awarder: <span class="lang-en">ACM</span><span class="lang-zh">ACM</span>
 
-      - title: "HPCA Best Paper Nomination"
+      - title: '<span class="lang-en">HPCA Best Paper Nomination</span><span class="lang-zh">HPCA 最佳论文提名</span>'
         date: 2025
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "ISEDA Best Paper Award"
+      - title: '<span class="lang-en">ISEDA Best Paper Award</span><span class="lang-zh">ISEDA 最佳论文奖</span>'
         date: 2025
-        awarder: IEEE
+        awarder: <span class="lang-en">IEEE</span><span class="lang-zh">IEEE</span>
 
-      - title: "ICACS Large Model Hardware System Challenge, Second Place"
+      - title: '<span class="lang-en">ICACS Large Model Hardware System Challenge, Second Place</span><span class="lang-zh">ICACS 大模型硬件系统挑战赛二等奖</span>'
         date: 2025
-        awarder: IEEE
+        awarder: <span class="lang-en">IEEE</span><span class="lang-zh">IEEE</span>
 
-      - title: "HPCA Best Paper Award (first from a Chinese institution)"
+      - title: '<span class="lang-en">HPCA Best Paper Award (first from a Chinese institution)</span><span class="lang-zh">HPCA 最佳论文奖（中国机构首次）</span>'
         date: 2023
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "DAC Under 40 Innovators Award"
+      - title: '<span class="lang-en">DAC Under 40 Innovators Award</span><span class="lang-zh">DAC 40 岁以下优秀创新者奖</span>'
         date: 2022
-        awarder: ACM/IEEE DAC
+        awarder: <span class="lang-en">ACM/IEEE DAC</span><span class="lang-zh">ACM/IEEE DAC</span>
 
-      - title: "Huawei HiSilicon Lingxi Laboratory Best Academic Advisor Award"
+      - title: '<span class="lang-en">Huawei HiSilicon Lingxi Laboratory Best Academic Advisor Award</span><span class="lang-zh">华为海思灵犀实验室最佳学术导师奖</span>'
         date: 2022
-        awarder: Huawei
+        awarder: <span class="lang-en">Huawei</span><span class="lang-zh">华为</span>
 
-      - title: "Inducted into HPCA Hall of Fame (first batch from China)"
+      - title: '<span class="lang-en">Inducted into HPCA Hall of Fame </span><span class="lang-zh">入选 HPCA 名人堂</span>'
         date: 2022
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "First Prize, National Commercial Science and Technology Progress Award (ranked 3rd)"
+      - title: '<span class="lang-en">First Prize, National Commercial Science and Technology Progress Award (ranked 3rd)</span><span class="lang-zh">全国商业科技进步一等奖（排名第三）</span>'
         date: 2021
-        awarder: China General Chamber of Commerce
+        awarder: <span class="lang-en">China General Chamber of Commerce</span><span class="lang-zh">中国商业联合会</span>
 
-      - title: "CCF-IEEE CS Young Computer Scientist Award"
+      - title: '<span class="lang-en">CCF-IEEE CS Young Computer Scientist Award</span><span class="lang-zh">CCF-IEEE CS 青年计算机科学家奖</span>'
         date: 2021
-        awarder: CCF-IEEE CS
+        awarder: <span class="lang-en">CCF-IEEE CS</span><span class="lang-zh">CCF-IEEE CS</span>
 
-      - title: "IEEE TCAD Donald O. Pederson Best Paper Award (first from a Chinese institution)"
+      - title: '<span class="lang-en">IEEE TCAD Donald O. Pederson Best Paper Award (first from a Chinese institution)</span><span class="lang-zh">IEEE TCAD Donald O. Pederson 最佳论文奖（中国机构首次）</span>'
         date: 2019
-        awarder: IEEE
+        awarder: <span class="lang-en">IEEE</span><span class="lang-zh">IEEE</span>
 
-      - title: "Microsoft Research Asia Collaborative Research Award"
+      - title: '<span class="lang-en">Microsoft Research Asia Collaborative Research Award</span><span class="lang-zh">微软亚洲研究院合作研究奖</span>'
         date: 2016
-        awarder: Microsoft Research Asia
+        awarder: <span class="lang-en">Microsoft Research Asia</span><span class="lang-zh">微软亚洲研究院</span>
 
-      - title: "ASP-DAC Best Paper Nomination"
+      - title: '<span class="lang-en">ASP-DAC Best Paper Nomination</span><span class="lang-zh">ASP-DAC 最佳论文提名</span>'
         date: 2016
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "CCF-Intel Young Faculty Development Program"
+      - title: '<span class="lang-en">CCF-Intel Young Faculty Development Program</span><span class="lang-zh">CCF-Intel 青年学者提升计划</span>'
         date: 2015
-        awarder: CCF-Intel
+        awarder: <span class="lang-en">CCF-Intel</span><span class="lang-zh">CCF-Intel</span>
 
-      - title: "ASP-DAC Best Paper Award"
+      - title: '<span class="lang-en">ASP-DAC Best Paper Award</span><span class="lang-zh">ASP-DAC 最佳论文奖</span>'
         date: 2015
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "GLSVLSI Best Paper Award"
+      - title: '<span class="lang-en">GLSVLSI Best Paper Award</span><span class="lang-zh">GLSVLSI 最佳论文奖</span>'
         date: 2014
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "ASP-DAC Best Paper Nomination"
+      - title: '<span class="lang-en">ASP-DAC Best Paper Nomination</span><span class="lang-zh">ASP-DAC 最佳论文提名</span>'
         date: 2014
-        awarder: IEEE/ACM
+        awarder: <span class="lang-en">IEEE/ACM</span><span class="lang-zh">IEEE/ACM</span>
 
-      - title: "EDAA Outstanding Doctoral Dissertation Award"
+      - title: '<span class="lang-en">EDAA Outstanding Doctoral Dissertation Award</span><span class="lang-zh">EDAA 优秀博士论文奖</span>'
         date: 2012
-        awarder: European Design Automation Association
-
-    Skills:
-      - name: Research Areas
-        level: Expert
-        icon: fa-solid fa-microchip
-        keywords: "Computer Architecture, Domain-specific Computing, Computing-in-memory, EDA, Interconnection Networks"
-
-    Languages:
-      - name: Chinese
-        summary: "Native speaker"
-
-      - name: English
-        summary: "Fluent"
-
-    Interests:
-      - name: Research
-        icon: fa-solid fa-flask
-        keywords: "Domain-specific Computing, Computing-in-memory, Scale-up Interconnection, System-Process Co-design"
+        awarder: <span class="lang-en">European Design Automation Association</span><span class="lang-zh">欧洲设计自动化协会</span>

@@ -42,8 +42,8 @@ research_interests:
 
 open_positions:
   enabled: true
-  text_en: "I am looking for highly motivated **postdocs, graduate students, and interns** to work on computer architecture and design automation. Students with strong hands-on hardware coding (Verilog), system-building skills, and algorithm background are especially welcome. Feel free to reach out via email."
-  text_zh: "课题组常年招收**博士后、研究生和实习生**，方向为计算机架构与设计自动化。欢迎有硬件编码（Verilog）经验、系统搭建能力和算法背景的同学加入。有意者请通过邮件联系。"
+  text_en: "I am looking for highly motivated <span style='color:#6a1b9a;font-weight:700;'>postdocs, graduate students, and interns</span> to work on computer architecture and design automation. Students with strong hands-on hardware coding (Verilog), system-building skills, and algorithm background are especially welcome. Feel free to reach out via email."
+  text_zh: "课题组常年招收<span style='color:#6a1b9a;font-weight:700;'>博士后、研究生和实习生</span>，方向为计算机架构与设计自动化。欢迎有硬件编码（Verilog）经验、系统搭建能力和算法背景的同学加入。有意者请通过邮件联系。"
 
 latest_posts:
   enabled: false
@@ -61,10 +61,10 @@ He received the CCF Natural Science First Prize, DAC Under-40 Innovators Award, 
 
 <div class="lang-zh">
 
-孙广宇，北京大学集成电路学院长聘教授。清华大学学士、硕士，美国宾州州立大学博士（2012 EDAA 优秀博士论文奖）。
+孙广宇，北京大学集成电路学院长聘教授。2003 年和 2006 年分别获清华大学学士和硕士学位，2011 年获美国宾州州立大学博士学位，博士论文获 2012 年 EDAA 优秀博士论文奖。
 
-研究方向聚焦于计算机架构与设计自动化，包括定制计算、存内计算、Scale-up 互连和系统-工艺协同设计。在 ISCA、MICRO、HPCA、ASPLOS、DAC、IEEE TCAD、IEEE TC 等顶级会议和期刊发表论文近 200 篇，获 6 次最佳论文奖和 4 次提名。
+研究方向聚焦于计算机架构与设计自动化，包括定制计算、存内/近存计算、Scale-up 互连和系统-工艺协同设计。在 ISCA、MICRO、HPCA、ASPLOS、DAC、ICCAD、IEEE TCAD、IEEE TC 等顶级会议和期刊发表论文近 200 篇，获 6 次最佳论文奖和 4 次提名。
 
-获 CCF 自然科学一等奖、DAC 40 岁以下优秀创新者奖，入选 HPCA 和 FPGA 名人堂。现任 IEEE TCAD 副主编，曾任 NVMSA、RTCSA、APPT、NAS 等会议大会/程序委员会主席。研究受 NSFC、阿里巴巴、华为、百度、AMD、英特尔、微软亚研院等支持。
+获 CCF 自然科学一等奖（排名第一）、教育部自然科学二等奖（排名第二）、DAC 40 岁以下优秀创新者奖、CCF-IEEE CS 青年计算机科学家奖、北京智源青年科学家奖，入选 HPCA 和 FPGA 名人堂。现任 IEEE TCAD AE，曾任 NVMSA 2021 大会共同主席及 NVMSA 2020、RTCSA 2019、APPT 2017、NAS 2012 程序委员会共同主席，并长期担任 DAC、ICCAD、MICRO、HPCA 等 20 余个会议的程序委员会委员。研究受 NSFC、阿里巴巴达摩院、华为、百度、AMD、英特尔、微软亚研院等支持。
 
 </div>
