@@ -36,6 +36,13 @@ def corrpref?(entry)
   entry.match?(/^\s*journal\s*=\s*\{CoRR\}/i)
 end
 
+# Errata and corrections are not standalone publications; skip them. Guest editorial
+# introductions are kept because they are cited as journal publications.
+def non_publication?(entry)
+  title = entry[/^\s*title\s*=\s*\{(.*?)\},?\s*$/mi, 1].to_s
+  title.match?(/\A\s*(Erratum|Errata|Corrections? to)\b/i)
+end
+
 def field_line(entry, field)
   entry[/^\s*#{field}\s*=\s*\{.*?\},?\s*$/mi]
 end
@@ -46,8 +53,9 @@ new_entries, new_order = parse_bib(File.read(source))
 
 abort "source has no entries (truncated export or bot-check page?)" if new_entries.empty?
 
-kept = new_order.reject { |k| corrpref?(new_entries[k]) }
-dropped = new_order.count { |k| corrpref?(new_entries[k]) }
+kept = new_order.reject { |k| corrpref?(new_entries[k]) || non_publication?(new_entries[k]) }
+dropped_corr = new_order.count { |k| corrpref?(new_entries[k]) }
+dropped_errata = new_order.count { |k| !corrpref?(new_entries[k]) && non_publication?(new_entries[k]) }
 added = kept - old_entries.keys
 removed = old_entries.keys - kept
 carried = 0
@@ -76,7 +84,8 @@ merged = kept.map do |key|
 end
 
 puts "DBLP export entries : #{new_entries.size}"
-puts "CoRR preprints drop : #{dropped}"
+puts "CoRR preprints drop : #{dropped_corr}"
+puts "Errata drop         : #{dropped_errata}"
 puts "Kept (formal pubs)  : #{kept.size}"
 puts "Previously in file  : #{old_entries.size}"
 puts "Added               : #{added.size}"
