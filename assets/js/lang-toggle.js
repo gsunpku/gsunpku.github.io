@@ -13,13 +13,9 @@
   }
 
   function applyLang(lang) {
-    // Toggle content visibility
-    document.querySelectorAll(".lang-en").forEach(function (el) {
-      el.style.display = lang === "en" ? "" : "none";
-    });
-    document.querySelectorAll(".lang-zh").forEach(function (el) {
-      el.style.display = lang === "zh" ? "" : "none";
-    });
+    // Visibility is driven by CSS via the <html data-lang> attribute, which the inline
+    // <head> snippet sets before first paint. Flipping the attribute here is enough.
+    document.documentElement.setAttribute("data-lang", lang);
 
     // Update toggle button text
     var btn = document.getElementById("lang-toggle-btn");

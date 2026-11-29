@@ -59,6 +59,12 @@ grep -q 'Domain-Specific Computing' "${site_dir}/index.html"
 grep -q 'lang-en' "${site_dir}/index.html"
 grep -q 'lang-zh' "${site_dir}/index.html"
 grep -q 'assets/js/lang-toggle.js' "${site_dir}/index.html"
+# Language must be decided in <head> before first paint; otherwise both EN and ZH flash.
+head_end=$(grep -bo '</head>' "${site_dir}/index.html" | head -1 | cut -d: -f1)
+head_part=$(head -c "${head_end}" "${site_dir}/index.html")
+grep -q 'data-lang' <<<"${head_part}"
+grep -q 'preferred-lang' <<<"${head_part}"
+grep -q 'html\[data-lang="en"\] .lang-en' <<<"${head_part}"
 grep -q 'Guangyu Sun' "${site_dir}/publications/index.html"
 grep -q 'COMET' "${site_dir}/publications/index.html"
 grep -q 'Education' "${site_dir}/cv/index.html"
