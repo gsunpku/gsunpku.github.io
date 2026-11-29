@@ -42,7 +42,9 @@ on:
 
 jobs:
   browser-tests:
-    runs-on: ubuntu-latest
+    # Playwright 1.58 ships browser dependency definitions only up to ubuntu 24.04;
+    # ubuntu-latest (26.04) is not recognized by `playwright install-deps`.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
