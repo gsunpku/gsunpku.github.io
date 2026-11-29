@@ -35,7 +35,10 @@
       cv: { en: "CV", zh: "简历" },
     };
     document.querySelectorAll("nav a, .navbar a").forEach(function (link) {
-      var text = link.textContent.replace(/\(current\)/g, "").trim().toLowerCase();
+      var text = link.textContent
+        .replace(/\(current\)/g, "")
+        .trim()
+        .toLowerCase();
       Object.keys(navTranslations).forEach(function (key) {
         var t = navTranslations[key];
         if (text === t.en.toLowerCase() || text === t.zh) {
@@ -80,18 +83,18 @@
     var cvTranslations = {
       "Contact Information": { zh: "联系方式" },
       "Professional Summary": { zh: "个人简介" },
-      "Experience": { zh: "工作经历" },
-      "Education": { zh: "教育背景" },
-      "Awards": { zh: "获奖与荣誉" },
-      "Skills": { zh: "技能" },
-      "Languages": { zh: "语言" },
-      "Interests": { zh: "研究兴趣" },
-      "Name": { zh: "姓名" },
+      Experience: { zh: "工作经历" },
+      Education: { zh: "教育背景" },
+      Awards: { zh: "获奖与荣誉" },
+      Skills: { zh: "技能" },
+      Languages: { zh: "语言" },
+      Interests: { zh: "研究兴趣" },
+      Name: { zh: "姓名" },
       "Professional Title": { zh: "职称" },
-      "Email": { zh: "邮箱" },
-      "Location": { zh: "所在地" },
-      "Website": { zh: "个人主页" },
-      "Present": { zh: "至今" },
+      Email: { zh: "邮箱" },
+      Location: { zh: "所在地" },
+      Website: { zh: "个人主页" },
+      Present: { zh: "至今" },
     };
     var reverseCv = {};
     Object.keys(cvTranslations).forEach(function (en) {
@@ -105,16 +108,14 @@
         el.textContent = reverseCv[text];
       }
     });
-    document
-      .querySelectorAll(".cv .table-cv td.font-weight-bold, .cv table td b")
-      .forEach(function (el) {
-        var text = el.textContent.trim();
-        if (lang === "zh" && cvTranslations[text]) {
-          el.textContent = cvTranslations[text].zh;
-        } else if (lang === "en" && reverseCv[text]) {
-          el.textContent = reverseCv[text];
-        }
-      });
+    document.querySelectorAll(".cv .table-cv td.font-weight-bold, .cv table td b").forEach(function (el) {
+      var text = el.textContent.trim();
+      if (lang === "zh" && cvTranslations[text]) {
+        el.textContent = cvTranslations[text].zh;
+      } else if (lang === "en" && reverseCv[text]) {
+        el.textContent = reverseCv[text];
+      }
+    });
     // Translate date badges "Present" -> "至今"
     document.querySelectorAll(".cv .badge").forEach(function (el) {
       if (lang === "zh" && el.textContent.trim() === "Present") {
@@ -126,8 +127,7 @@
   }
 
   function createToggleButton() {
-    var nav =
-      document.querySelector("nav") || document.querySelector(".navbar");
+    var nav = document.querySelector("nav") || document.querySelector(".navbar");
     if (!nav) return;
 
     if (document.getElementById("lang-toggle-btn")) return;

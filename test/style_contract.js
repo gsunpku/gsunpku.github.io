@@ -21,20 +21,10 @@ const config = read("_config.yml");
 if (!/^\s*theme:\s*al_folio_core\s*$/m.test(config)) {
   failures.push("`_config.yml` must keep `theme: al_folio_core` for thin-starter wiring.");
 }
-if (!/^\s*-\s*al_folio_core\s*$/m.test(config)) {
-  failures.push("`_config.yml` plugins must include `al_folio_core`.");
-}
-if (!/^\s*-\s*al_folio_distill\s*$/m.test(config)) {
-  failures.push("`_config.yml` plugins must include `al_folio_distill` (distill is plugin-owned).");
-}
-if (!/^\s*-\s*al_cookie\s*$/m.test(config)) {
-  failures.push("`_config.yml` plugins must include `al_cookie` (cookie consent is plugin-owned).");
-}
-if (!/^\s*-\s*al_icons\s*$/m.test(config)) {
-  failures.push("`_config.yml` plugins must include `al_icons` (icon runtime is plugin-owned).");
-}
-if (!/^\s*-\s*al_math\s*$/m.test(config)) {
-  failures.push("`_config.yml` plugins must include `al_math` when math features are enabled.");
+for (const plugin of ["al_folio_core", "al_folio_distill", "al_cookie", "al_icons", "al_math"]) {
+  if (!new RegExp(`^\\s*-\\s*${plugin}\\s*$`, "m").test(config)) {
+    failures.push(`\`_config.yml\` plugins must include \`${plugin}\`.`);
+  }
 }
 
 for (const libraryKey of ["fontawesome", "academicons", "scholar-icons"]) {
@@ -42,7 +32,7 @@ for (const libraryKey of ["fontawesome", "academicons", "scholar-icons"]) {
     failures.push(`\`_config.yml\` must define \`third_party_libraries.${libraryKey}\` for al_icons runtime wiring.`);
     continue;
   }
-  if (!new RegExp(`^\\s{2}${escapeRegExp(libraryKey)}:[\\s\\S]*?^\\s{4}integrity:\\s*$[\\s\\S]*?^\\s{6}css:\\s*\"sha`, "m").test(config)) {
+  if (!new RegExp(`^\\s{2}${escapeRegExp(libraryKey)}:[\\s\\S]*?^\\s{4}integrity:\\s*$[\\s\\S]*?^\\s{6}css:\\s*"sha`, "m").test(config)) {
     failures.push(`\`_config.yml\` should define an SRI hash for \`third_party_libraries.${libraryKey}.integrity.css\`.`);
   }
 }
@@ -61,7 +51,42 @@ if (/gem 'al_math',\s*:git =>/.test(gemfile)) {
   failures.push("`Gemfile` must not use git-branch pin for `al_math`; use released gem version.");
 }
 
-for (const forbiddenPath of ["_includes", "_layouts", "_sass", "_scripts", "assets/tailwind", "tailwind.config.js", "assets/webfonts"]) {
+const overrideManifest = ".al-folio-overrides.yml";
+const documentedOverrides = new Set();
+if (!exists(overrideManifest)) {
+  failures.push(`Missing ${overrideManifest}; local template overrides must be registered.`);
+} else {
+  const manifest = read(overrideManifest);
+  for (const match of manifest.matchAll(/^ {2}((?:_includes|_layouts)\/\S+):\s*$/gm)) {
+    documentedOverrides.add(match[1]);
+  }
+}
+
+const listFilesRecursively = (directory) => {
+  const absoluteDirectory = path.join(root, directory);
+  return fs.readdirSync(absoluteDirectory, { withFileTypes: true }).flatMap((entry) => {
+    const relativePath = `${directory}/${entry.name}`;
+    return entry.isDirectory() ? listFilesRecursively(relativePath) : [relativePath.replaceAll(path.sep, "/")];
+  });
+};
+
+for (const directory of ["_includes", "_layouts"]) {
+  if (!exists(directory)) {
+    continue;
+  }
+  for (const file of listFilesRecursively(directory)) {
+    if (!documentedOverrides.has(file)) {
+      failures.push(`Local override \`${file}\` must be registered in ${overrideManifest}.`);
+    }
+  }
+}
+for (const file of documentedOverrides) {
+  if (!exists(file)) {
+    failures.push(`Override manifest contains missing file \`${file}\`.`);
+  }
+}
+
+for (const forbiddenPath of ["_sass", "_scripts", "assets/tailwind", "tailwind.config.js", "assets/webfonts"]) {
   if (exists(forbiddenPath)) {
     failures.push(`Starter must not own core component path \`${forbiddenPath}\`; move ownership to the corresponding gem.`);
   }
@@ -78,16 +103,16 @@ for (const forbiddenGlobPath of [
   }
 }
 
-for (const requiredPath of ["test/visual", "test/integration_plugin_toggles.sh", "test/integration_distill.sh"]) {
+for (const requiredPath of ["test/visual/site.spec.js", "test/integration_site.sh", "test/integration_plugin_toggles.sh"]) {
   if (!exists(requiredPath)) {
-    failures.push(`Starter integration/visual contract missing required path: \`${requiredPath}\`.`);
+    failures.push(`Site integration/browser contract missing required path: \`${requiredPath}\`.`);
   }
 }
 
 if (failures.length > 0) {
-  console.error("Starter style contract check failed:");
+  console.error("Site style contract check failed:");
   failures.forEach((message) => console.error(`- ${message}`));
   process.exit(1);
 }
 
-console.log("Starter style contract check passed.");
+console.log(`Site style contract check passed (${documentedOverrides.size} registered local overrides).`);

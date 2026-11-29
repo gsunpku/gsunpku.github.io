@@ -15,7 +15,7 @@
 - Starter wiring (`Gemfile`, `_config.yml`)
 - Starter content and documentation
 - Cross-plugin integration tests
-- Visual regression tests
+- Browser interaction and responsive tests
 
 Runtime/component logic belongs in owning plugin repos (`al_folio_core`, `al_folio_distill`, `al_search`, `al_icons`, `al_cookie`, and other `al-*` gems).
 Long-form documentation lives in `docs/`; keep this root file as the short discovery entry point for coding agents.
@@ -28,19 +28,15 @@ Run from repo root:
 npm ci
 npm run lint:prettier
 npm run lint:style-contract
-bundle exec jekyll build --baseurl /al-folio
-bash test/integration_comments.sh
-bash test/integration_plugin_toggles.sh
-bash test/integration_distill.sh
-bash test/integration_bootstrap_compat.sh
-bash test/integration_upgrade_cli.sh
-npx playwright install chromium webkit
+bundle exec jekyll build
+npm run test:integration
+npx playwright install chromium
 npm run test:visual
 bundle exec al-folio upgrade audit
 bundle exec al-folio upgrade overrides audit
 bundle exec al-folio upgrade report
 docker compose up -d
-curl -fsS http://127.0.0.1:8080/al-folio/ >/dev/null
+curl -fsS http://127.0.0.1:8080/ >/dev/null
 docker compose logs --tail=80
 docker compose down
 ```

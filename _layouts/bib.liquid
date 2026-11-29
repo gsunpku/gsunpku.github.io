@@ -138,14 +138,19 @@
         </span>
       {% endif %}
       {% if entry.annotation %}
-        <i
-          class="fa-solid fa-circle-info ml-1"
-          data-toggle="popover"
-          data-placement="top"
-          data-html="true"
-          data-content="{{ entry.annotation | escape }}"
+        {% assign annotation_id = 'annotation-' | append: entry.key | slugify %}
+        <button
+          type="button"
+          class="annotation-toggle"
+          style="cursor: pointer; border: 0; background: none; padding: 0 0 0 4px; color: inherit;"
+          popovertarget="{{ annotation_id }}"
+          aria-label="Toggle annotation"
         >
-        </i>
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        </button>
+        <div id="{{ annotation_id }}" class="af-popover" popover style="max-width: 32rem; padding: 1rem; white-space: normal;">
+          {{ entry.annotation | markdownify }}
+        </div>
       {% endif %}
     </div>
 

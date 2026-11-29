@@ -1,90 +1,80 @@
-name: Integration tests
+name: Site integration tests
 
 on:
   push:
-    branches:
-      - master
-      - main
-      - v1.0-dev
+    branches: [main, master, al-folio-clean]
     paths:
-      - "Gemfile"
-      - "Gemfile.lock"
       - "_config.yml"
       - "_data/**"
       - "_pages/**"
-      - "_posts/**"
-      - "_projects/**"
+      - "_news/**"
+      - "_teachings/**"
+      - "_bibliography/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_plugins/**"
       - "assets/**"
       - "test/**"
+      - "Gemfile"
+      - "Gemfile.lock"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/unit-tests.yml"
   pull_request:
-    branches:
-      - master
-      - main
-      - v1.0-dev
+    branches: [main, master, al-folio-clean]
     paths:
-      - "Gemfile"
-      - "Gemfile.lock"
       - "_config.yml"
       - "_data/**"
       - "_pages/**"
-      - "_posts/**"
-      - "_projects/**"
+      - "_news/**"
+      - "_teachings/**"
+      - "_bibliography/**"
+      - "_includes/**"
+      - "_layouts/**"
+      - "_plugins/**"
       - "assets/**"
       - "test/**"
+      - "Gemfile"
+      - "Gemfile.lock"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/unit-tests.yml"
 
 jobs:
-  comments-integration-tests:
+  site-integration:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby 💎
+      - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3.5"
           bundler-cache: true
 
-      - name: Setup Python 🐍
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-          cache: "pip"
+          cache: pip
 
-      - name: Setup Node 🧰
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
+          cache: npm
 
-      - name: Install JS deps 📦
+      - name: Install JavaScript dependencies
         run: npm ci
 
-      - name: Run style contract lint 🧷
+      - name: Run style contract
         run: npm run lint:style-contract
 
-      - name: Install build prerequisites 🔧
+      - name: Install build prerequisites
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade nbconvert
 
-      - name: Run comments integration test 🧪
-        run: bash test/integration_comments.sh
-
-      - name: Run plugin toggle integration test 🔌
-        run: bash test/integration_plugin_toggles.sh
-
-      - name: Run distill integration test 📄
-        run: bash test/integration_distill.sh
-
-      - name: Run bootstrap compatibility integration test 🧩
-        run: bash test/integration_bootstrap_compat.sh
-
-      - name: Run upgrade CLI integration test ⬆️
-        run: bash test/integration_upgrade_cli.sh
+      - name: Run site integration tests
+        run: npm run test:integration

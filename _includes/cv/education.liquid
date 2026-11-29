@@ -17,7 +17,9 @@
               <tbody>
                 <tr>
                   <td>
-                    <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; white-space: nowrap;">{{ date }}</span>
+                    <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; white-space: nowrap;">
+                      {{- date -}}
+                    </span>
                   </td>
                 </tr>
                 {%- assign location = entry.location | strip -%}

@@ -4,7 +4,7 @@ cv:
   email: gsun@pku.edu.cn
   location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
   image: ""
-  
+
   social_networks:
     - network: GitHub
       username: gsunpku
@@ -55,13 +55,11 @@ cv:
         start_date: 2026-03
         end_date: present
 
-
       - company: <span class="lang-en">Peking University, School of Integrated Circuits</span><span class="lang-zh">北京大学集成电路学院</span>
         position: <span class="lang-en">Full Professor, Vice Chair of Design Automation and Computing Systems Department</span><span class="lang-zh">长聘教授，设计自动化与计算系统系副主任</span>
         location: <span class="lang-en">Beijing, China</span><span class="lang-zh">中国北京</span>
         start_date: 2025-09
         end_date: 2026-02
-    
 
       - company: <span class="lang-en">Peking University, School of Integrated Circuits</span><span class="lang-zh">北京大学集成电路学院</span>
         position: <span class="lang-en">Associate Professor, Vice Chair of Design Automation and Computing Systems Department</span><span class="lang-zh">长聘副教授，设计自动化与计算系统系副主任</span>

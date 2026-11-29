@@ -121,8 +121,10 @@ collections:
     defaults:
       layout: post
     output: true
+    permalink: /news/:path/
   teachings:
     output: true
+    permalink: /teachings/:path/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -170,6 +172,9 @@ exclude:
   - readme_preview/
   - requirements.txt
   - test/
+  - test-results/
+  - playwright-report/
+  - output/
   - gems/
   - migrations/
   - vendor

@@ -1,15 +1,14 @@
 {
+  "name": "al-folio-site",
   "scripts": {
-    "lint:prettier": "prettier . --check",
+    "lint:prettier": "prettier --check _config.yml _data/cv.yml _data/socials.yml \"_pages/**/*.md\" \"_news/**/*.md\" \"_teachings/**/*.md\" \"_includes/**/*.liquid\" \"_layouts/**/*.liquid\" assets/js/lang-toggle.js test/style_contract.js \"test/visual/*.js\" package.json .al-folio-overrides.yml AGENTS.md .github/copilot-instructions.md .github/workflows/axe.yml .github/workflows/broken-links-site.yml .github/workflows/broken-links.yml .github/workflows/lighthouse-badger.yml .github/workflows/prettier.yml .github/workflows/unit-tests.yml .github/workflows/upgrade-check.yml .github/workflows/visual-regression.yml",
     "lint:style-contract": "node test/style_contract.js",
-    "test:visual": "playwright test --config test/visual/playwright.config.js",
-    "test:visual:update": "playwright test --config test/visual/playwright.config.js --update-snapshots"
+    "test:integration": "bash test/integration_site.sh && bash test/integration_plugin_toggles.sh && bash test/integration_bootstrap_compat.sh && bash test/integration_upgrade_cli.sh",
+    "test:visual": "playwright test --config test/visual/playwright.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
     "@shopify/prettier-plugin-liquid": "^1.10.0",
-    "pixelmatch": "^7.1.0",
-    "pngjs": "^7.0.0",
     "prettier": "^3.8.0"
   }
 }

@@ -33,7 +33,9 @@ layout: default
           %}
         {% endif %}
         {% if page.profile.more_info %}
-          <div class="more-info" style="font-family:'Inter',sans-serif;font-size:1rem;line-height:1.6;color:rgba(0,0,0,0.65);">{{ page.profile.more_info }}</div>
+          <div class="more-info" style="font-family:'Inter',sans-serif;font-size:1rem;line-height:1.6;color:rgba(0,0,0,0.65);">
+            {{ page.profile.more_info }}
+          </div>
         {% endif %}
       </div>
     {% endif %}
@@ -58,12 +60,16 @@ layout: default
         <div class="table-responsive">
           <table class="table table-sm table-borderless">
             {% for item in page.research_interests.items %}
-            <tr>
-              <td style="padding-top:4px;padding-bottom:4px;">
-                <span class="lang-en"><strong>{{ item.title_en }}</strong> — {{ item.desc_en }}</span>
-                <span class="lang-zh"><strong>{{ item.title_zh }}</strong> — {{ item.desc_zh }}</span>
-              </td>
-            </tr>
+              <tr>
+                <td style="padding-top:4px;padding-bottom:4px;">
+                  <span class="lang-en"
+                    ><strong>{{ item.title_en }}</strong> — {{ item.desc_en -}}
+                  </span>
+                  <span class="lang-zh"
+                    ><strong>{{ item.title_zh }}</strong> — {{ item.desc_zh -}}
+                  </span>
+                </td>
+              </tr>
             {% endfor %}
           </table>
         </div>
@@ -101,7 +107,9 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit"><span class="lang-en">selected publications</span><span class="lang-zh">代表论文</span></a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit"
+          ><span class="lang-en">selected publications</span><span class="lang-zh">代表论文</span></a
+        >
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}

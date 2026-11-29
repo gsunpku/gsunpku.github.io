@@ -14,26 +14,28 @@
           {% if startDate and startDate != '' %}
             {% assign date = startDate | append: ' - ' | append: endDate | strip %}
 
-          <table class="table-cv">
-            <tbody>
-              <tr>
-                <td>
-                  <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; white-space: nowrap;">{{ date }}</span>
-                </td>
-              </tr>
-              {% assign location = entry.location | strip %}
-              {% if location and location != '' %}
+            <table class="table-cv">
+              <tbody>
                 <tr>
                   <td>
-                    <p class="location">
-                      <i class="fa-solid fa-location-dot iconlocation"></i>
-                      {{ location }}
-                    </p>
+                    <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 100px; white-space: nowrap;">
+                      {{- date -}}
+                    </span>
                   </td>
                 </tr>
-              {% endif %}
-            </tbody>
-          </table>
+                {% assign location = entry.location | strip %}
+                {% if location and location != '' %}
+                  <tr>
+                    <td>
+                      <p class="location">
+                        <i class="fa-solid fa-location-dot iconlocation"></i>
+                        {{ location }}
+                      </p>
+                    </td>
+                  </tr>
+                {% endif %}
+              </tbody>
+            </table>
           {% endif %}
         </div>
         <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
